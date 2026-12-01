@@ -61,6 +61,7 @@ ksort($groups);
         <?php foreach ($items as $row): ?>
             <?php
             $id        = (int) ($row['id'] ?? 0);
+            $bundled   = ($row['source'] ?? '') === 'bundled' || $id < 1;
             $published = (int) ($row['is_published'] ?? 0) === 1;
             ?>
             <li class="faq-admin<?= $id === $highlight ? ' is-highlight' : '' ?>"<?= $id === $highlight ? ' data-highlight' : '' ?>>
@@ -68,27 +69,37 @@ ksort($groups);
                     <p class="faq-admin__q"><?= e((string) ($row['question'] ?? '')) ?></p>
                     <p class="faq-admin__a"><?= e(truncate((string) ($row['answer'] ?? ''), 220)) ?></p>
                     <p class="faq-admin__meta">
-                        <span class="<?= $published ? 'badge badge--success' : 'badge badge--muted' ?>">
-                            <?= $published ? 'Published' : 'Hidden' ?>
-                        </span>
+                        <?php if ($bundled): ?>
+                            <span class="badge badge--muted">Built-in · not in database</span>
+                        <?php else: ?>
+                            <span class="<?= $published ? 'badge badge--success' : 'badge badge--muted' ?>">
+                                <?= $published ? 'Published' : 'Hidden' ?>
+                            </span>
+                        <?php endif; ?>
                         <span class="cell-meta">
                             order <?= e((string) ($row['sort_order'] ?? 0)) ?>
-                            · updated <?= e(time_ago((string) ($row['updated_at'] ?? $row['created_at'] ?? ''))) ?>
+                            <?php if (!$bundled && (string) ($row['updated_at'] ?? $row['created_at'] ?? '') !== ''): ?>
+                                · updated <?= e(time_ago((string) ($row['updated_at'] ?? $row['created_at']))) ?>
+                            <?php endif; ?>
                         </span>
                     </p>
                 </div>
                 <div class="faq-admin__actions">
-                    <a class="btn btn--outline btn--xs" href="<?= e(url('/admin/faqs/' . $id . '/edit')) ?>">
-                        <?= icon('edit', 'icon icon--xs', 14) ?> Edit
-                    </a>
-                    <form method="post" action="<?= e(url('/admin/faqs/' . $id . '/delete')) ?>"
-                          data-confirm="Delete this FAQ entry permanently?">
-                        <?= csrf_field() ?>
-                        <input type="hidden" name="confirm" value="<?= e((string) $id) ?>">
-                        <button class="btn btn--danger btn--xs" type="submit" aria-label="Delete FAQ entry">
-                            <?= icon('trash', 'icon icon--xs', 14) ?>
-                        </button>
-                    </form>
+                    <?php if (!$bundled): ?>
+                        <a class="btn btn--outline btn--xs" href="<?= e(url('/admin/faqs/' . $id . '/edit')) ?>">
+                            <?= icon('edit', 'icon icon--xs', 14) ?> Edit
+                        </a>
+                        <form method="post" action="<?= e(url('/admin/faqs/' . $id . '/delete')) ?>"
+                              data-confirm="Delete this FAQ entry permanently?">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="confirm" value="<?= e((string) $id) ?>">
+                            <button class="btn btn--danger btn--xs" type="submit" aria-label="Delete FAQ entry">
+                                <?= icon('trash', 'icon icon--xs', 14) ?>
+                            </button>
+                        </form>
+                    <?php else: ?>
+                        <span class="muted">Read-only bundled entry</span>
+                    <?php endif; ?>
                 </div>
             </li>
         <?php endforeach; ?>

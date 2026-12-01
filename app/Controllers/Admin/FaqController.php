@@ -24,7 +24,7 @@ final class FaqController extends AdminController
         return $this->view('admin/faqs', [
             'page'       => 'faqs',
             'clinic'     => Clinic::info(),
-            'rows'       => Faq::all(),
+            'rows'       => Faq::allForAdmin(),
             'categories' => Faq::categories(),
         ]);
     }

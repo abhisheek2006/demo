@@ -129,6 +129,71 @@ final class Faq
         }
     }
 
+    /**
+     * Rows to display in the admin list, including bundled entries that have
+     * not been imported into the database yet. Bundled-only rows have no id
+     * and are therefore read-only in the admin UI.
+     *
+     * @return array<int,array<string,mixed>>
+     */
+    public static function allForAdmin(): array
+    {
+        try {
+            $rows = Database::instance()->select(
+                'SELECT * FROM faqs ORDER BY category ASC, sort_order ASC, id ASC'
+            );
+        } catch (Throwable) {
+            $rows = [];
+        }
+
+        if ($rows === []) {
+            $rows = array_map(
+                static fn (array $row): array => $row + ['source' => 'bundled'],
+                FaqData::all()
+            );
+        } else {
+            $aliases = [
+                'is homoeopathy safe without side effects?' => 'is homoeopathy safe?',
+                'can i stop my allopathic medicines once i feel better?' => 'can i take homoeopathic medicines alongside allopathic medication, or should i stop my current medicines?',
+            ];
+            $knownQuestions = [];
+            foreach ($rows as $row) {
+                $question = mb_strtolower(trim((string) ($row['question'] ?? '')));
+                $question = $aliases[$question] ?? $question;
+                $knownQuestions[$question] = true;
+            }
+
+            foreach (FaqData::all() as $default) {
+                $question = mb_strtolower(trim($default['question']));
+                if (isset($knownQuestions[$question])) {
+                    continue;
+                }
+
+                $rows[] = $default + ['source' => 'bundled'];
+                $knownQuestions[$question] = true;
+            }
+        }
+
+        usort($rows, static function (array $left, array $right): int {
+            $categoryOrder = strcasecmp(
+                (string) ($left['category'] ?? ''),
+                (string) ($right['category'] ?? '')
+            );
+            if ($categoryOrder !== 0) {
+                return $categoryOrder;
+            }
+
+            $sortOrder = (int) ($left['sort_order'] ?? 0) <=> (int) ($right['sort_order'] ?? 0);
+            if ($sortOrder !== 0) {
+                return $sortOrder;
+            }
+
+            return (int) ($left['id'] ?? 0) <=> (int) ($right['id'] ?? 0);
+        });
+
+        return $rows;
+    }
+
     /** @return array<string,mixed>|null */
     public static function find(int $id): ?array
     {
