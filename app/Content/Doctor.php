@@ -21,6 +21,7 @@ final class Doctor
             'short_qualification' => 'BHMS, MD (WBUHS)',
             'experience'  => '8+ years of clinical experience',
             'experience_years' => 8,
+            'image_alt'   => 'Dr. Smriti Das, BHMS, MD, homoeopathic physician at Swasti Homoeo Clinic in Garacharma, Sri Vijaya Puram',
             'role'        => 'Principal Homoeopathic Physician',
             'registration_note' => 'Registered homoeopathic practitioner licensed to practise in '
                 . 'Andaman and Nicobar Islands. Registration particulars are available on request and '

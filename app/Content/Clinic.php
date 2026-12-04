@@ -99,6 +99,7 @@ final class Clinic
             ['label' => 'Home',           'url' => '/',                  'match' => '/'],
             ['label' => 'About Us',       'url' => '/about-us',           'match' => '/about-us'],
             ['label' => 'FAQ',            'url' => '/faq',               'match' => '/faq'],
+            ['label' => 'Articles',       'url' => '/articles',          'match' => '/articles'],
             ['label' => 'Contact',        'url' => '/contact',           'match' => '/contact'],
         ];
     }
@@ -227,7 +228,7 @@ final class Clinic
      */
     public static function intro(): string
     {
-        return "Swasti Homeo Clinic offers Affordable Homoeopathy Consultation in Port Blair, providing in-depth case taking, review of previous medical records, and accurate prescriptions based on classical homeopathic principles. Each consultation includes personalised guidance on diet and lifestyle, ensuring holistic and long-lasting healing. With authentic medicines available through the clinic's own pharmacy and minimal consultation fees, patients receive effective, ethical, and budget-friendly care.";
+        return 'Swasti Homoeo Clinic is in Garacharma, Sri Vijaya Puram (formerly Port Blair). Dr. Smriti Das (BHMS, MD) provides classical homoeopathic consultations that include a review of your health history and previous medical records. The clinic also has an in-house pharmacy supplying single-constituent homoeopathic medicines. For urgent or serious health concerns, seek appropriate medical care.';
     }
 
     /**

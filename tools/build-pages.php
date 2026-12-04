@@ -143,11 +143,28 @@ function staticise(string $html, string $siteUrl): string
 
         // Everything else: strip the scheme + host prefix.
         $html = str_replace([$siteUrl, $siteUrl . '/'], '', $html);
+        // The static builder renders with a simulated localhost request. The
+        // request helper may therefore emit localhost URLs even though APP_URL
+        // is the production domain. Strip those too, or visitors' browsers try
+        // to fetch CSS, scripts, and images from their own computer.
+        $html = preg_replace(
+            '#https?://(?:localhost|127\.0\.0\.1)(?::\d+)?(?=/|["\'])#i',
+            '',
+            $html
+        ) ?? $html;
         $html = preg_replace_callback(
             '#\x00(\d+)\x00#',
             static fn (array $m): string => $protected[(int) $m[1]],
             $html
         );
+        // Canonicals and structured data were protected above because they
+        // should remain absolute. Replace their simulated loopback origin with
+        // the configured public domain after restoring them.
+        $html = preg_replace(
+            '#https?://(?:localhost|127\.0\.0\.1)(?::\d+)?(?=/|["\'])#i',
+            $siteUrl,
+            $html
+        ) ?? $html;
     }
 
     // 2. No baked CSRF token in a static file: the browser fetches one.

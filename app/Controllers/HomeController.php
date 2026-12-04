@@ -25,13 +25,6 @@ final class HomeController extends Controller
         foreach ($faqs as $faq) {
             $faqLookup[mb_strtolower(trim((string) $faq['question']))] = $faq;
         }
-        foreach (FaqData::all() as $faq) {
-            $faqLookup[mb_strtolower(trim((string) $faq['question']))] ??= [
-                'question' => (string) $faq['question'],
-                'answer'   => (string) $faq['answer'],
-            ];
-        }
-
         $homeFaqs = [];
         $homeQuestions = [
             'Is homoeopathy safe?' => ['Is homoeopathy safe?', 'Is homoeopathy safe without side effects?'],
@@ -63,7 +56,7 @@ final class HomeController extends Controller
 
         $this->setSeo([
             'title'       => Clinic::HEADLINE,
-            'description' => $clinic['name'] . ' in Garacharma, ' . $clinic['city'] . ' offers classical homoeopathic consultations with '
+            'description' => $clinic['name'] . ' in Garacharma, ' . $clinic['city'] . ' (formerly Port Blair) offers classical homoeopathic consultations with '
                 . $doctor['name'] . ' (' . $doctor['short_qualification'] . '). Call ' . format_phone() . ' to book.',
             'canonical'   => url('/'),
         ]);

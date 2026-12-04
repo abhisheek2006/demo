@@ -21,6 +21,7 @@ $value = static function (string $key, string $default = '') use ($faq): string 
 
     return is_string($old) ? $old : (string) ($faq[$key] ?? $default);
 };
+$categoryValue = $value('category');
 ?>
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -36,8 +37,8 @@ $value = static function (string $key, string $default = '') use ($faq): string 
         <h1 class="admin-head__title"><?= $isEdit ? 'Edit FAQ entry' : 'New FAQ entry' ?></h1>
         <p class="admin-head__sub">
             <?= $isEdit
-                ? 'Changes appear on the public FAQ page and in its structured data immediately.'
-                : 'Published entries appear on the public FAQ page and in its FAQPage structured data.' ?>
+                ? 'Update the question, answer, category, or visibility for this FAQ.'
+                : 'Write a clear answer, choose its public FAQ category, and save it as a draft or publish it.' ?>
         </p>
     </div>
 </div>
@@ -49,8 +50,8 @@ $value = static function (string $key, string $default = '') use ($faq): string 
     </div>
 <?php endif; ?>
 
-<div class="admin-columns admin-columns--form">
-    <section class="admin-card">
+<div class="admin-columns admin-columns--form faq-editor">
+    <section class="admin-card faq-editor__main">
         <form class="form" method="post" action="<?= e($action) ?>" novalidate>
             <?= csrf_field() ?>
 
@@ -74,14 +75,16 @@ $value = static function (string $key, string $default = '') use ($faq): string 
 
             <div class="form-row">
                 <div class="field<?= has_error('category') ? ' field--error' : '' ?>">
-                    <label class="field__label" for="category">Category</label>
-                    <input class="field__input" type="text" id="category" name="category" required
-                           maxlength="80" list="faq-categories" value="<?= e($value('category', 'General')) ?>">
-                    <datalist id="faq-categories">
+                    <label class="field__label" for="category">FAQ category</label>
+                    <select class="field__input" id="category" name="category" required>
+                        <option value="" disabled<?= $categoryValue === '' ? ' selected' : '' ?>>Choose a category</option>
                         <?php foreach ($categories as $category): ?>
-                            <option value="<?= e($category) ?>"></option>
+                            <option value="<?= e($category) ?>"<?= $categoryValue === $category ? ' selected' : '' ?>>
+                                <?= e($category) ?>
+                            </option>
                         <?php endforeach; ?>
-                    </datalist>
+                    </select>
+                    <p class="field__hint">This determines which section the question appears under on the public FAQ page.</p>
                     <?php if (has_error('category')): ?><p class="field__error"><?= error_for('category') ?></p><?php endif; ?>
                 </div>
 
@@ -117,20 +120,19 @@ $value = static function (string $key, string $default = '') use ($faq): string 
         </form>
     </section>
 
-    <aside class="admin-card admin-card--side">
+    <aside class="admin-card admin-card--side faq-editor__guide">
         <header class="admin-card__head">
-            <h2 class="admin-card__title">Good answers</h2>
+            <h2 class="admin-card__title">Make it useful</h2>
         </header>
+        <p class="faq-editor__intro">A good FAQ helps a patient understand one thing and know what to do next.</p>
         <ul class="check-list">
-            <li><?= icon('check-circle', 'icon icon--sm', 18) ?> Answer what is asked, in the first sentence.</li>
-            <li><?= icon('check-circle', 'icon icon--sm', 18) ?> Say where homoeopathy fits and where it does not.</li>
-            <li><?= icon('check-circle', 'icon icon--sm', 18) ?> Never promise a cure or a guaranteed result.</li>
-            <li><?= icon('check-circle', 'icon icon--sm', 18) ?> End with “Book a consultation” or the clinic phone number.</li>
-            <li><?= icon('alert', 'icon icon--sm', 18) ?> Keep emergency and acute-symptom advice on a dedicated category and tell patients to call or visit an emergency department.</li>
+            <li><?= icon('check-circle', 'icon icon--sm', 18) ?> Lead with a direct answer.</li>
+            <li><?= icon('check-circle', 'icon icon--sm', 18) ?> Use short, plain language.</li>
+            <li><?= icon('check-circle', 'icon icon--sm', 18) ?> Keep health guidance factual and avoid guarantees.</li>
+            <li><?= icon('alert', 'icon icon--sm', 18) ?> Direct urgent symptoms to appropriate medical care.</li>
         </ul>
-        <p class="muted">
-            The FAQ page also emits <code>FAQPage</code> JSON-LD, so published entries are eligible for
-            rich results. Hidden entries are skipped.
+        <p class="faq-editor__note">
+            <strong>Visibility:</strong> draft FAQs stay in the Drafts area. Published FAQs appear in the category you select.
         </p>
     </aside>
 </div>

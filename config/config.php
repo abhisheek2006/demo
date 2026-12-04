@@ -55,6 +55,14 @@ return [
         'socket'   => '',
     ],
 
+    'r2' => [
+        'account_id' => '',
+        'access_key_id' => '',
+        'secret_access_key' => '',
+        'bucket' => '',
+        'public_url' => '',
+    ],
+
     'mail' => [
         'enabled'     => false,   // becomes true as soon as MAIL_HOST is set
         'transport'   => 'smtp',  // smtp
@@ -72,6 +80,7 @@ return [
     ],
 
     'admin' => [
+        'local_only' => true,
         'name'     => 'Clinic Administrator',
         'email'    => 'swastihomoeo24@gmail.com',
         'password_hash' => '',

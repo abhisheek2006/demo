@@ -29,5 +29,6 @@
     <p>&copy; <?= e((string) ($appYear ?? date('Y'))) ?> <?= e((string) ($clinic['legal_name'] ?? '')) ?></p>
     <p><a href="<?= e(url('/')) ?>"><?= icon('arrow-left', 'icon icon--xs', 14) ?> Back to the website</a></p>
 </footer>
+<script src="<?= e(asset('/assets/js/auth.js')) ?>" defer></script>
 </body>
 </html>

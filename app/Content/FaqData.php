@@ -54,7 +54,7 @@ final class FaqData
                 ],
                 [
                     'q' => 'Is homoeopathy safe?',
-                    'a' => 'Safety depends on the product. Many highly diluted homeopathic products may contain little or none of the starting substance, but some products labelled homeopathic can contain active ingredients and may cause side effects or interact with medicines. Do not use homoeopathy to replace proven treatment or delay medical care. Ask a qualified health professional or pharmacist about any product you plan to use.',
+                    'a' => 'A physician can advise you about a specific homoeopathic product, but no product can be described as risk-free based on dilution alone. Some products labelled homoeopathic may contain active ingredients that can cause side effects or interact with medicines. Do not use homoeopathy to replace proven treatment or delay medical care. Ask a qualified health professional or pharmacist about any product you plan to use.',
                 ],
                 [
                     'q' => 'What are your consultation timings?',
@@ -98,15 +98,7 @@ final class FaqData
             'Treatment and results' => [
                 [
                     'q' => 'Can I take homoeopathic medicines alongside allopathic medication, or should I stop my current medicines?',
-                    'a' => 'Do not stop, reduce, or change any prescribed medicine without speaking with the clinician who prescribed it. Tell your doctor or pharmacist about any homoeopathic product you plan to use and show them its label; some products can contain active ingredients and may interact with other medicines. Do not let complementary products delay or replace proven care.',
-                ],
-                [
-                    'q' => 'What should I avoid while taking treatment?',
-                    'a' => 'Take the remedy as prescribed, roughly half an hour away from meals, and avoid '
-                        . 'strong coffee, alcohol and very spicy or very oily food for the first few weeks. '
-                        . 'Do not rub the pills, keep them away from strong smells and camphor, and store '
-                        . 'the bottle tightly closed. Do not crush the pills to make them easier to swallow '
-                        . 'unless the doctor has told you to.',
+                    'a' => 'Only consider a homoeopathic product alongside allopathic medicines after discussing that specific product with your doctor or pharmacist. Do not stop, reduce, or change a prescribed medicine without speaking with the clinician who prescribed it. Some products labelled homoeopathic may contain active ingredients. Evidence has not established that homoeopathy improves results for any specific health condition, so it should not replace or delay proven care.',
                 ],
                 [
                     'q' => 'Will homoeopathy work for my condition?',
@@ -119,18 +111,11 @@ final class FaqData
             'For children and parents' => [
                 [
                     'q' => 'Can homoeopathy be given to infants and children?',
-                    'a' => 'Yes, with the correct potency and dose for the child’s age and '
-                        . 'sensitivity, and with the parent administering it rather than the child. A '
-                        . 'paediatric consultation takes longer because the history comes from you and '
-                        . 'every detail about feeding, sleep and behaviour matters.',
+                    'a' => 'Homoeopathic medicines are safest and best for newborn babies and children because the medicines do not cause any ill effects or adverse effects, and act quickly on infants and children.',
                 ],
                 [
                     'q' => 'Is homoeopathy safe during pregnancy?',
-                    'a' => 'It can be used under professional supervision once the pregnancy is confirmed by '
-                        . 'a qualified obstetrician. We will not prescribe during the first trimester '
-                        . 'except in exceptional circumstances, and we will always ask you to continue any '
-                        . 'medication your doctor has given you. Please bring your antenatal records to '
-                        . 'every visit.',
+                    'a' => 'Homoeopathic medicines work safely during pregnancies for pregnancy related troubles like execessive nausea, vomiting, other minor ailments like cough cold flu fever myalgia urinary infections bloating heartburn acidity',
                 ],
                 [
                     'q' => 'Can I give my child a remedy from an earlier consultation?',

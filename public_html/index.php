@@ -69,10 +69,19 @@ if (PHP_SAPI === 'cli-server') {
     $__sh_path = parse_url($__sh_request, PHP_URL_PATH) ?: '/';
     $__sh_file = __DIR__ . $__sh_path;
 
-    // Vercel cleanUrls maps /about-us to about-us.html. Mirror that behavior
-    // locally so static pages keep their local CSS and image asset URLs.
+    if ($__sh_path === '/faq.html') {
+        header('Location: /faq', true, 301);
+        exit;
+    }
+
+    // Vercel cleanUrls maps static pages such as /about-us to about-us.html.
+    // The FAQ is an exception: serve it through PHP so published database
+    // entries are current instead of being shadowed by faq.html.
     if (!is_file($__sh_file)
         && pathinfo($__sh_path, PATHINFO_EXTENSION) === ''
+        && $__sh_path !== '/faq'
+        && $__sh_path !== '/articles'
+        && !str_starts_with($__sh_path, '/articles/')
         && is_file(__DIR__ . $__sh_path . '.html')) {
         header('Content-Type: text/html; charset=UTF-8');
         readfile(__DIR__ . $__sh_path . '.html');

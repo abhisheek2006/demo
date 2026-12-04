@@ -54,23 +54,33 @@ DirectoryIndex index.html index.php
     # 1. The front controller is never a valid public URL.
     RewriteRule ^index\.php$ - [R=404,L]
 
-    # 2. Real files and directories are served directly. This is what makes
+    # Redirect the old static filename to the live FAQ route.
+    RewriteRule ^faq\.html$ /faq [R=301,L]
+
+    # 2. Serve the FAQ through PHP so newly published database entries appear
+    #    immediately instead of being shadowed by the prebuilt faq.html file.
+    RewriteRule ^faq/?$ index.php [L]
+
+    # Articles are database-backed PHP pages; always resolve list/detail URLs dynamically.
+    RewriteRule ^articles(?:/.*)?$ index.php [L]
+
+    # 3. Real files and directories are served directly. This is what makes
     #    /api/booking.php, /api/csrf.php, /favicon.ico, /robots.txt,
     #    /sitemap.xml and /site.webmanifest work with zero PHP.
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
 
-    # 3. Clean URL -> static page. OPTIONS * MultiViews is off, so this is
+    # 4. Clean URL -> static page. OPTIONS * MultiViews is off, so this is
     #    the only place extensionless URLs are resolved.
     RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
     RewriteRule ^ %{REQUEST_URI}.html [L]
 
-    # 4. The remaining PHP routes.
+    # 5. The remaining PHP routes.
     RewriteRule ^admin(/.*)?$   index.php [L]
     RewriteRule ^(faqs\.json|health)$ index.php [L]
 
-    # 5. Forms post to the JSON endpoints, never to a page URL. Answer 405
+    # 6. Forms post to the JSON endpoints, never to a page URL. Answer 405
     #    rather than a confusing 404 if something tries anyway.
     RewriteCond %{REQUEST_METHOD} =POST
     RewriteRule ^(book-consultation|book-follow-up|contact)$ - [R=405,L]
@@ -196,7 +206,7 @@ AddType "text/xml; charset=UTF-8"                .xml
 # -----------------------------------------------------------------------------
 <IfModule mod_headers.c>
     <FilesMatch "\.html$">
-        Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://wa.me; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+        Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://wa.me; img-src 'self' data: https:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
         Header always set X-Frame-Options "SAMEORIGIN"
         Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
         Header always set Cross-Origin-Opener-Policy "same-origin"

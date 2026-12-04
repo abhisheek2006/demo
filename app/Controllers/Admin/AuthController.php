@@ -10,6 +10,8 @@ use App\Core\Response;
 use App\Core\Session;
 use App\Models\User;
 use App\Services\RateLimiter;
+use App\Services\AdminAccess;
+use App\Core\Request;
 
 /**
  * Administrator sign-in and sign-out.
@@ -17,6 +19,12 @@ use App\Services\RateLimiter;
 final class AuthController extends Controller
 {
     protected string $layout = 'layouts/admin-auth';
+
+    public function __construct(?Request $request = null)
+    {
+        parent::__construct($request);
+        AdminAccess::assertLocal($this->request);
+    }
 
     public function showLogin(): Response
     {

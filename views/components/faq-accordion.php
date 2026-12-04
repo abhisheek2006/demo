@@ -65,8 +65,5 @@ $total      = array_sum(array_map('count', $grouped));
     </section>
     <?php endforeach; ?>
 
-    <p class="faq__empty" data-faq-empty hidden>
-        <?= icon('search', 'icon icon--xs', 16) ?> No question matches that search. Try a different word, or
-        <a href="<?= e(url('/contact')) ?>">ask us directly</a>.
-    </p>
+    <p class="faq__empty" data-faq-empty aria-live="polite" hidden></p>
 </div>

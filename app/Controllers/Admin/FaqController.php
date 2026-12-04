@@ -21,11 +21,29 @@ final class FaqController extends AdminController
     {
         $this->guard();
 
+        $dbReady = true;
+        $imported = 0;
+        try {
+            $imported = Faq::importBundledOnce();
+            $rows = Faq::allForAdmin();
+        } catch (Throwable) {
+            $dbReady = false;
+            $rows = array_map(
+                static fn (array $row): array => $row + ['source' => 'bundled'],
+                FaqData::all()
+            );
+        }
+
+        if ($imported > 0) {
+            Session::flashSuccess($imported . ' built-in FAQ entr' . ($imported === 1 ? 'y is' : 'ies are') . ' now editable.');
+        }
+
         return $this->view('admin/faqs', [
             'page'       => 'faqs',
             'clinic'     => Clinic::info(),
-            'rows'       => Faq::allForAdmin(),
+            'rows'       => $rows,
             'categories' => Faq::categories(),
+            'dbReady'    => $dbReady,
         ]);
     }
 

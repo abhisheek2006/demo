@@ -108,6 +108,13 @@ Config::set('db.password', Env::string('DB_PASSWORD', Config::string('db.passwor
 Config::set('db.charset', Env::string('DB_CHARSET', Config::string('db.charset', 'utf8mb4')));
 Config::set('db.socket', Env::string('DB_SOCKET', Config::string('db.socket', '')));
 
+Config::set('r2.account_id', Env::string('R2_ACCOUNT_ID', ''));
+Config::set('r2.access_key_id', Env::string('R2_ACCESS_KEY_ID', ''));
+Config::set('r2.secret_access_key', Env::string('R2_SECRET_ACCESS_KEY', ''));
+Config::set('r2.bucket', Env::string('R2_BUCKET', ''));
+Config::set('r2.public_url', rtrim(Env::string('R2_PUBLIC_URL', ''), '/'));
+Config::set('articles.image_storage', strtolower(Env::string('ARTICLE_IMAGE_STORAGE', 'r2')));
+
 $mailHost = Env::string('MAIL_HOST', Config::string('mail.host', ''));
 Config::set('mail.host', $mailHost);
 Config::set('mail.enabled', $mailHost !== '');
@@ -124,6 +131,7 @@ Config::set('mail.cc', Env::string('MAIL_CC', Config::string('mail.cc', '')));
 Config::set('admin.name', Env::string('ADMIN_NAME', Config::string('admin.name', 'Clinic Administrator')));
 Config::set('admin.email', Env::string('ADMIN_EMAIL', Config::string('admin.email', '')));
 Config::set('admin.password_hash', Env::string('ADMIN_PASSWORD_HASH', Config::string('admin.password_hash', '')));
+Config::set('admin.local_only', Env::bool('ADMIN_LOCAL_ONLY', true));
 
 Config::set('clinic.phone', Env::string('CLINIC_PHONE', Config::string('clinic.phone', '')));
 Config::set('clinic.whatsapp', Env::string('CLINIC_WHATSAPP', Config::string('clinic.whatsapp', '')));

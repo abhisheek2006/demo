@@ -11,10 +11,10 @@
 ?>
 
 <?= component('page-hero', [
-    'eyebrow'   => 'About us',
-    'heading'   => 'TRUE HOMOEOPATHY',
+    'eyebrow'   => 'About Dr. Smriti Das',
+    'heading'   => 'Dr. Smriti Das, BHMS, MD',
     'principles' => true,
-    'lead'      => '',
+    'lead'      => 'Homoeopathic physician at Swasti Homoeo Clinic, Garacharma, Sri Vijaya Puram (Port Blair).',
     'trail'     => [['name' => 'Home', 'url' => '/'], ['name' => 'About Us']],
 ]) ?>
 
@@ -34,7 +34,7 @@
 
         <div class="split__text" data-reveal>
             <p class="eyebrow">The doctor</p>
-            <h2 class="section__title"><?= e((string) $doctor['name']) ?></h2>
+            <h2 class="section__title">About Dr. Smriti Das</h2>
             <p class="section__title about-doctor__qualification"><?= e((string) $doctor['short_qualification']) ?></p>
 
             <ul class="tag-list">
@@ -44,11 +44,10 @@
             </ul>
 
             <div class="prose">
+                <h3>Education and academic recognition</h3>
                 <?php foreach ([
-                    'Dr. Smriti is a well experienced physician with profound clinical knowledge, she is committed and dedicated towards alleviating patients’ illnesses since she has started her clinical journey.',
-                    'She pursued her graduation from D.N.De HMC&H under West Bengal University of Health Sciences.',
-                    'She pursued her post-graduation at Mahesh Bhattacharya HMC&H under West Bengal University of Health Sciences.',
-                    'She received the prestigious academic excellence award, the Dr. Malati Allen Noble Award in 2017, world’s largest award ceremony in the field of Homoeopathy.',
+                    'Dr. Smriti Das is a homoeopathic physician with more than eight years of clinical experience. She completed her BHMS at D.N. De Homoeopathic Medical College & Hospital and her MD in Homeopathy at Mahesh Bhattacharya Homoeopathic Medical College & Hospital under the West Bengal University of Health Sciences.',
+                    'In 2017, she received the Dr. Malati Allen Noble Award for academic excellence in homoeopathy.',
                 ] as $paragraph): ?>
                     <p><?= e($paragraph) ?></p>
                 <?php endforeach; ?>
@@ -69,6 +68,7 @@
                 </figure>
             </div>
 
+            <h3 class="about__detail-heading">Professional registration and languages</h3>
             <div class="detail-grid">
                 <div class="detail">
                     <p class="detail__label">Registration</p>
@@ -82,6 +82,7 @@
 
             <div class="split__actions">
                 <a class="btn btn--primary" href="<?= e(url('/book-consultation')) ?>">Book with Dr. Das</a>
+                <a class="btn btn--ghost" href="<?= e(url('/contact')) ?>">Clinic location and directions</a>
                 <a class="btn btn--ghost" href="<?= e(tel_link()) ?>">Call <?= e(format_phone()) ?></a>
             </div>
         </div>
@@ -92,7 +93,7 @@
     <div class="container">
         <header class="section__head" data-reveal>
             <p class="eyebrow">In their words</p>
-            <h2 class="section__title">What patients tell us</h2>
+            <h2 class="section__title">Patient experiences</h2>
         </header>
 
         <div class="testimonials">

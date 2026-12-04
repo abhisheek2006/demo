@@ -62,6 +62,12 @@ if (!function_exists('url')) {
     function url(string $path = '/'): string
     {
         $base = rtrim((string) Config::get('app.url', ''), '/');
+        $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+        $hostName = strtolower((string) preg_replace('/:\\d+$/', '', $host));
+        if (in_array($hostName, ['localhost', '127.0.0.1', '::1', '[::1]'], true)) {
+            $scheme = (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') ? 'https' : 'http';
+            $base = $scheme . '://' . $host;
+        }
         $path = '/' . ltrim($path, '/');
 
         if ($path === '/') {

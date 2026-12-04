@@ -66,7 +66,16 @@
             });
 
             if (empty) {
-                empty.hidden = visible > 0;
+                if (visible === 0 && term !== '') {
+                    empty.textContent = '';
+                    empty.appendChild(document.createTextNode('No question matches that search. Try a different word, or '));
+                    var contactLink = document.createElement('a');
+                    contactLink.href = '/contact';
+                    contactLink.textContent = 'ask us directly';
+                    empty.appendChild(contactLink);
+                    empty.appendChild(document.createTextNode('.'));
+                }
+                empty.hidden = visible > 0 || term === '';
             }
 
             if (countEl) {

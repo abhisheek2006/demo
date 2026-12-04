@@ -58,9 +58,30 @@ $errors = is_array($errors ?? null) ? $errors : [];
 
         <div class="field<?= isset($errors['password']) ? ' field--error' : '' ?>">
             <label class="field__label" for="password">Password</label>
-            <input class="field__input" type="password" id="password" name="password" required
-                   autocomplete="current-password" maxlength="200"
-                   <?= isset($errors['password']) ? 'aria-invalid="true"' : '' ?>>
+            <div class="password-field">
+                <input class="field__input" type="password" id="password" name="password" required
+                       autocomplete="current-password" maxlength="200"
+                       aria-describedby="password-toggle-hint"
+                       <?= isset($errors['password']) ? 'aria-invalid="true"' : '' ?>>
+                <button class="password-toggle" type="button" data-password-toggle aria-controls="password"
+                        aria-label="Show password" aria-pressed="false" hidden>
+                    <svg class="password-toggle__show" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                         stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true" focusable="false">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg class="password-toggle__hide" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                         stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true" focusable="false" hidden>
+                        <path d="m3 3 18 18" />
+                        <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                        <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16.7 16.7 0 0 1-3.1 3.9" />
+                        <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8" />
+                    </svg>
+                </button>
+                <span class="visually-hidden" id="password-toggle-hint">Use the button to show or hide your password.</span>
+            </div>
             <?php if (isset($errors['password'])): ?>
                 <p class="field__error"><?= e($errors['password']) ?></p>
             <?php endif; ?>
@@ -70,10 +91,5 @@ $errors = is_array($errors ?? null) ? $errors : [];
             <?= icon('lock', 'icon icon--xs', 16) ?> Sign in
         </button>
 
-        <p class="auth-card__note">
-            Credentials come from <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD_HASH</code> in
-            <code>.env</code>, or from the <code>users</code> table. Repeated failures lock sign-in for
-            15 minutes.
-        </p>
     </form>
 </div>

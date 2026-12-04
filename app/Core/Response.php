@@ -167,7 +167,7 @@ final class Response
             "form-action 'self' https://wa.me",
             "frame-ancestors 'self'",
             "object-src 'none'",
-            "img-src 'self' data:",
+            "img-src 'self' data: https:",
             "font-src 'self'",
             "style-src 'self'",
             'script-src ' . $scriptSrc,

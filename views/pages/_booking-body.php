@@ -39,55 +39,6 @@ $formLead  = $isFollowUp
 <section class="section">
     <div class="container booking-grid">
         <div class="booking-grid__main">
-            <div class="contact-cards">
-                <a class="contact-card" href="<?= e(tel_link()) ?>" data-track="booking-card-call">
-                    <span class="contact-card__icon"><?= icon('phone', 'icon', 24) ?></span>
-                    <span class="contact-card__body">
-                        <span class="contact-card__label">Call the clinic</span>
-                        <span class="contact-card__value"><?= e(format_phone()) ?></span>
-                        <span class="contact-card__hint">Fastest way to book. Mon–Sat 9 AM–12:30 PM and 4:30–7:30 PM.</span>
-                    </span>
-                </a>
-
-                <a class="contact-card" href="<?= e(whatsapp_link('Hello, I would like to book ' . ($isFollowUp ? 'a follow-up review' : 'a consultation') . '.')) ?>" rel="noopener nofollow" target="_blank" data-track="booking-card-whatsapp">
-                    <span class="contact-card__icon contact-card__icon--whatsapp"><?= icon('whatsapp', 'icon', 24) ?></span>
-                    <span class="contact-card__body">
-                        <span class="contact-card__label">WhatsApp</span>
-                        <span class="contact-card__value"><?= e(format_phone()) ?></span>
-                        <span class="contact-card__hint">Send a photo of a report or a prescription here.</span>
-                    </span>
-                </a>
-
-                <a class="contact-card" href="<?= e(mail_link('Appointment request — Swasti Homoeo Clinic')) ?>">
-                    <span class="contact-card__icon"><?= icon('mail', 'icon', 24) ?></span>
-                    <span class="contact-card__body">
-                        <span class="contact-card__label">Email</span>
-                        <span class="contact-card__value"><?= e((string) $clinic['email']) ?></span>
-                        <span class="contact-card__hint">Useful for reports and detailed questions.</span>
-                    </span>
-                </a>
-
-                <?php if ($isFollowUp): ?>
-                    <a class="contact-card" href="<?= e(url('/book-consultation')) ?>">
-                        <span class="contact-card__icon"><?= icon('stethoscope', 'icon', 24) ?></span>
-                        <span class="contact-card__body">
-                            <span class="contact-card__label">New consultation</span>
-                            <span class="contact-card__value">First visit or a new problem</span>
-                            <span class="contact-card__hint">Allow 30 to 45 minutes for a full consultation.</span>
-                        </span>
-                    </a>
-                <?php else: ?>
-                    <a class="contact-card" href="<?= e(url('/book-follow-up')) ?>">
-                        <span class="contact-card__icon"><?= icon('calendar', 'icon', 24) ?></span>
-                        <span class="contact-card__body">
-                            <span class="contact-card__label">Follow-up review</span>
-                            <span class="contact-card__value">Already under treatment here</span>
-                            <span class="contact-card__hint">Shorter review of your current prescription.</span>
-                        </span>
-                    </a>
-                <?php endif; ?>
-            </div>
-
             <?php if ($isFollowUp): ?>
             <aside class="notice notice--info" role="note">
                 <span class="notice__icon"><?= icon('refresh', 'icon', 22) ?></span>
@@ -111,7 +62,11 @@ $formLead  = $isFollowUp
             </aside>
             <?php endif; ?>
 
-            <div class="panel" id="<?= e($slug) ?>-form">
+            <div class="panel booking-form-panel" id="<?= e($slug) ?>-form">
+                <div class="booking-form-panel__eyebrow">
+                    <span class="booking-form-panel__step">01</span>
+                    <?= $isFollowUp ? 'Follow-up review' : 'New patient request' ?>
+                </div>
                 <h2 class="panel__title"><?= e($formTitle) ?></h2>
                 <p class="panel__lead"><?= e($formLead) ?></p>
 
@@ -124,6 +79,53 @@ $formLead  = $isFollowUp
                     'isFollowUp'  => $isFollowUp,
                 ]) ?>
             </div>
+
+            <section class="booking-contact" aria-labelledby="booking-contact-title">
+                <div class="booking-contact__heading">
+                    <div>
+                        <p class="booking-contact__eyebrow">Prefer another way?</p>
+                        <h2 id="booking-contact-title">Contact the clinic directly</h2>
+                    </div>
+                    <p>Our team can help you choose the right appointment.</p>
+                </div>
+                <div class="contact-cards booking-contact__cards">
+                    <a class="contact-card" href="<?= e(tel_link()) ?>" data-track="booking-card-call">
+                        <span class="contact-card__icon"><?= icon('phone', 'icon', 22) ?></span>
+                        <span class="contact-card__body">
+                            <span class="contact-card__label">Call the clinic</span>
+                            <span class="contact-card__value"><?= e(format_phone()) ?></span>
+                            <span class="contact-card__hint">Mon–Sat, 9 AM–12:30 PM and 4:30–7:30 PM</span>
+                        </span>
+                    </a>
+                    <a class="contact-card" href="<?= e(whatsapp_link('Hello, I would like to book ' . ($isFollowUp ? 'a follow-up review' : 'a consultation') . '.')) ?>" rel="noopener nofollow" target="_blank" data-track="booking-card-whatsapp">
+                        <span class="contact-card__icon contact-card__icon--whatsapp"><?= icon('whatsapp', 'icon', 22) ?></span>
+                        <span class="contact-card__body">
+                            <span class="contact-card__label">WhatsApp</span>
+                            <span class="contact-card__value"><?= e(format_phone()) ?></span>
+                            <span class="contact-card__hint">Share a report or prescription if useful</span>
+                        </span>
+                    </a>
+                    <a class="contact-card" href="<?= e(mail_link('Appointment request — Swasti Homoeo Clinic')) ?>">
+                        <span class="contact-card__icon"><?= icon('mail', 'icon', 22) ?></span>
+                        <span class="contact-card__body">
+                            <span class="contact-card__label">Email</span>
+                            <span class="contact-card__value"><?= e((string) $clinic['email']) ?></span>
+                            <span class="contact-card__hint">For reports and detailed questions</span>
+                        </span>
+                    </a>
+                    <?php if ($isFollowUp): ?>
+                        <a class="contact-card" href="<?= e(url('/book-consultation')) ?>">
+                            <span class="contact-card__icon"><?= icon('stethoscope', 'icon', 22) ?></span>
+                            <span class="contact-card__body"><span class="contact-card__label">First visit?</span><span class="contact-card__value">Request a consultation</span><span class="contact-card__hint">Allow 30 to 45 minutes</span></span>
+                        </a>
+                    <?php else: ?>
+                        <a class="contact-card" href="<?= e(url('/book-follow-up')) ?>">
+                            <span class="contact-card__icon"><?= icon('calendar', 'icon', 22) ?></span>
+                            <span class="contact-card__body"><span class="contact-card__label">Already a patient?</span><span class="contact-card__value">Request a follow-up review</span><span class="contact-card__hint">A shorter review of your current prescription</span></span>
+                        </a>
+                    <?php endif; ?>
+                </div>
+            </section>
         </div>
 
         <aside class="booking-grid__aside">

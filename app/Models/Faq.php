@@ -20,6 +20,7 @@ final class Faq
         'How long does homoeopathic treatment take to show results?',
         'How many medicines will I be given?',
         'Do you offer home visits?',
+        'What should I avoid while taking treatment?',
     ];
 
     /**
@@ -43,33 +44,15 @@ final class Faq
                 $params
             );
 
-            if ($rows !== []) {
-                $rows = array_values(array_filter($rows, static function (array $row): bool {
-                    $question = trim((string) ($row['question'] ?? ''));
+            // A successful database read is authoritative, including an empty
+            // result. This lets admins remove every FAQ without bundled rows
+            // silently reappearing on the public page.
+            return array_values(array_filter($rows, static function (array $row): bool {
+                $question = trim((string) ($row['question'] ?? ''));
 
-                    return strcasecmp($question, 'Do you accept insurance?') !== 0
-                        && !in_array($question, self::HIDDEN_PUBLIC_QUESTIONS, true);
-                }));
-                $canonical = [];
-                foreach (FaqData::all() as $default) {
-                    $canonical[mb_strtolower(trim($default['question']))] = $default;
-                }
-                $aliases = [
-                    'is homoeopathy safe without side effects?' => 'is homoeopathy safe?',
-                    'can i stop my allopathic medicines once i feel better?' => 'can i take homoeopathic medicines alongside allopathic medication, or should i stop my current medicines?',
-                ];
-                foreach ($rows as &$row) {
-                    $key = mb_strtolower(trim((string) ($row['question'] ?? '')));
-                    $key = $aliases[$key] ?? $key;
-                    if (isset($canonical[$key])) {
-                        $row['question'] = $canonical[$key]['question'];
-                        $row['answer'] = $canonical[$key]['answer'];
-                    }
-                }
-                unset($row);
-
-                return $rows;
-            }
+                return strcasecmp($question, 'Do you accept insurance?') !== 0
+                    && !in_array($question, self::HIDDEN_PUBLIC_QUESTIONS, true);
+            }));
         } catch (Throwable) {
             // Fall through to bundled content.
         }
@@ -93,10 +76,6 @@ final class Faq
 
         foreach (self::published() as $row) {
             $grouped[(string) ($row['category'] ?? 'General')][] = $row;
-        }
-
-        if ($grouped === []) {
-            $grouped = FaqData::groups();
         }
 
         return $grouped;
@@ -129,69 +108,69 @@ final class Faq
         }
     }
 
-    /**
-     * Rows to display in the admin list, including bundled entries that have
-     * not been imported into the database yet. Bundled-only rows have no id
-     * and are therefore read-only in the admin UI.
-     *
-     * @return array<int,array<string,mixed>>
-     */
+    /** Return only persisted FAQ rows; admin actions require a database id. */
     public static function allForAdmin(): array
     {
-        try {
-            $rows = Database::instance()->select(
-                'SELECT * FROM faqs ORDER BY category ASC, sort_order ASC, id ASC'
-            );
-        } catch (Throwable) {
-            $rows = [];
-        }
+        return Database::instance()->select(
+            'SELECT * FROM faqs ORDER BY category ASC, sort_order ASC, id ASC'
+        );
+    }
 
-        if ($rows === []) {
-            $rows = array_map(
-                static fn (array $row): array => $row + ['source' => 'bundled'],
-                FaqData::all()
+    /**
+     * Copy the bundled FAQ set into the database once, preserving existing
+     * edits and ensuring later deletions are not undone by another page load.
+     */
+    public static function importBundledOnce(): int
+    {
+        $db = Database::instance();
+
+        return $db->transaction(static function (Database $db): int {
+            $marker = $db->value(
+                'SELECT setting_value FROM app_settings WHERE setting_key = :key LIMIT 1',
+                ['key' => 'faq_bundled_import_v1']
             );
-        } else {
+            if ($marker !== null) {
+                return 0;
+            }
+
             $aliases = [
                 'is homoeopathy safe without side effects?' => 'is homoeopathy safe?',
                 'can i stop my allopathic medicines once i feel better?' => 'can i take homoeopathic medicines alongside allopathic medication, or should i stop my current medicines?',
             ];
-            $knownQuestions = [];
-            foreach ($rows as $row) {
+            $known = [];
+            foreach ($db->select('SELECT question FROM faqs') as $row) {
                 $question = mb_strtolower(trim((string) ($row['question'] ?? '')));
-                $question = $aliases[$question] ?? $question;
-                $knownQuestions[$question] = true;
+                $known[$aliases[$question] ?? $question] = true;
             }
 
-            foreach (FaqData::all() as $default) {
-                $question = mb_strtolower(trim($default['question']));
-                if (isset($knownQuestions[$question])) {
+            $now = date('Y-m-d H:i:s');
+            $imported = 0;
+            foreach (FaqData::all() as $row) {
+                $question = mb_strtolower(trim((string) $row['question']));
+                if (isset($known[$question])) {
                     continue;
                 }
-
-                $rows[] = $default + ['source' => 'bundled'];
-                $knownQuestions[$question] = true;
-            }
-        }
-
-        usort($rows, static function (array $left, array $right): int {
-            $categoryOrder = strcasecmp(
-                (string) ($left['category'] ?? ''),
-                (string) ($right['category'] ?? '')
-            );
-            if ($categoryOrder !== 0) {
-                return $categoryOrder;
+                $db->insert('faqs', [
+                    'question' => $row['question'],
+                    'answer' => $row['answer'],
+                    'category' => $row['category'],
+                    'sort_order' => $row['sort_order'],
+                    'is_published' => $row['is_published'],
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ]);
+                $known[$question] = true;
+                $imported++;
             }
 
-            $sortOrder = (int) ($left['sort_order'] ?? 0) <=> (int) ($right['sort_order'] ?? 0);
-            if ($sortOrder !== 0) {
-                return $sortOrder;
-            }
+            $db->insert('app_settings', [
+                'setting_key' => 'faq_bundled_import_v1',
+                'setting_value' => 'completed',
+                'updated_at' => $now,
+            ]);
 
-            return (int) ($left['id'] ?? 0) <=> (int) ($right['id'] ?? 0);
+            return $imported;
         });
-
-        return $rows;
     }
 
     /** @return array<string,mixed>|null */
@@ -248,7 +227,7 @@ final class Faq
     /** @return string[] */
     public static function categories(): array
     {
-        $categories = [];
+        $categories = FaqData::categories();
 
         foreach (self::all() as $row) {
             $category = trim((string) ($row['category'] ?? ''));

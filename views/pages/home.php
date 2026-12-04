@@ -114,7 +114,7 @@ $waBooking = whatsapp_link(
 
         <div class="split__text" data-reveal>
             <p class="eyebrow">About the clinic</p>
-            <h2 class="section__title">Honest homoeopathy, practised the classical way</h2>
+            <h2 class="section__title">Classical homoeopathy in Sri Vijaya Puram (Port Blair)</h2>
             <p class="section__lead">
                 <?= e(\App\Content\Clinic::intro()) ?>
             </p>
@@ -131,7 +131,7 @@ $waBooking = whatsapp_link(
     <div class="container">
         <header class="section__head">
             <p class="eyebrow">Patient experiences</p>
-            <h2 class="section__title">What patients say</h2>
+            <h2 class="section__title">Patient experiences at Swasti Homoeo Clinic</h2>
         </header>
 
         <div class="testimonials">

@@ -7,6 +7,7 @@ use App\Core\Controller;
 use App\Core\Response;
 use App\Core\Session;
 use App\Models\User;
+use App\Services\AdminAccess;
 
 /**
  * Base class for every admin controller.
@@ -20,6 +21,7 @@ abstract class AdminController extends Controller
     public function __construct(?\App\Core\Request $request = null)
     {
         parent::__construct($request);
+        AdminAccess::assertLocal($this->request);
 
         if (!User::check()) {
             Session::flash('_intended', $this->request->path());

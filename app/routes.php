@@ -12,11 +12,13 @@ declare(strict_types=1);
  */
 
 use App\Controllers\Admin\AppointmentController as AdminAppointmentController;
+use App\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Controllers\Admin\AuthController as AdminAuthController;
 use App\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Controllers\Admin\FaqController as AdminFaqController;
 use App\Controllers\Admin\MessageController as AdminMessageController;
 use App\Controllers\AppointmentController;
+use App\Controllers\ArticleController;
 use App\Controllers\ContactController;
 use App\Controllers\FaqController;
 use App\Controllers\HomeController;
@@ -33,6 +35,8 @@ $router = $kernel->router();
 $router->get('/',          [HomeController::class, 'index']);
 $router->get('/about-us',  [PageController::class, 'about']);
 $router->get('/faq',       [FaqController::class, 'index']);
+$router->get('/articles',  [ArticleController::class, 'index']);
+$router->get('/articles/{slug}', [ArticleController::class, 'show']);
 $router->get('/contact',   [PageController::class, 'contact']);
 $router->get('/privacy-policy', [PageController::class, 'privacy']);
 
@@ -100,6 +104,16 @@ $router->post('/admin/faqs/new',             [AdminFaqController::class, 'store'
 $router->get('/admin/faqs/{id}/edit',        [AdminFaqController::class, 'edit']);
 $router->post('/admin/faqs/{id}/edit',       [AdminFaqController::class, 'update']);
 $router->post('/admin/faqs/{id}/delete',     [AdminFaqController::class, 'delete']);
+
+/* -------------------------------------------------------------------------- */
+/* Admin — articles                                                           */
+/* -------------------------------------------------------------------------- */
+$router->get('/admin/articles',              [AdminArticleController::class, 'index']);
+$router->get('/admin/articles/new',          [AdminArticleController::class, 'create']);
+$router->post('/admin/articles/new',         [AdminArticleController::class, 'store']);
+$router->get('/admin/articles/{id}/edit',    [AdminArticleController::class, 'edit']);
+$router->post('/admin/articles/{id}/edit',   [AdminArticleController::class, 'update']);
+$router->post('/admin/articles/{id}/delete', [AdminArticleController::class, 'delete']);
 
 /* -------------------------------------------------------------------------- */
 /* JSON-LD emitted on every page                                                */

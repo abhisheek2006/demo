@@ -158,6 +158,14 @@ final class Request
         return $this->body;
     }
 
+    /** Uploaded files from the current request. */
+    public function file(string $key): ?array
+    {
+        $file = $_FILES[$key] ?? null;
+
+        return is_array($file) ? $file : null;
+    }
+
     /** @return array<string,mixed> */
     public function query(): array
     {
@@ -292,6 +300,11 @@ final class Request
     public function url(string $path = '/'): string
     {
         $base = rtrim((string) Config::get('app.url', ''), '/');
+        $host = (string) ($this->server['HTTP_HOST'] ?? '');
+        $hostName = strtolower((string) preg_replace('/:\\d+$/', '', $host));
+        if (in_array($hostName, ['localhost', '127.0.0.1', '::1', '[::1]'], true)) {
+            $base = ($this->isHttps() ? 'https://' : 'http://') . $host;
+        }
         $path = '/' . ltrim($path, '/');
 
         if ($path === '/') {

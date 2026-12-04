@@ -252,12 +252,21 @@ final class Seo
             ['loc' => url('/')],
             ['loc' => url('/about-us')],
             ['loc' => url('/faq')],
+            ['loc' => url('/articles')],
             ['loc' => url('/book-consultation')],
             ['loc' => url('/book-follow-up')],
             ['loc' => url('/contact')],
             ['loc' => url('/privacy-policy')],
         ];
 
+
+        try {
+            foreach (\App\Models\Article::published() as $article) {
+                $entries[] = ['loc' => url('/articles/' . $article['slug'])];
+            }
+        } catch (\Throwable) {
+            // The base sitemap remains available while the database is offline.
+        }
 
         return $entries;
     }
