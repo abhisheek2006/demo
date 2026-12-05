@@ -19,7 +19,7 @@ $waBooking = whatsapp_link(
     <div class="hero__bg" aria-hidden="true"></div>
     <div class="container hero__inner">
         <div class="hero__text">
-            <h1 class="hero__title">Homoeopathy Clinic<br>in <span>Sri Vijaya Puram</span></h1>
+            <h1 class="hero__title">Homoeopathy Clinic <br>in <span>Sri Vijaya Puram</span></h1>
 
             <div class="hero-principles">
                 <p class="hero-principles__eyebrow"><strong>TRUE HOMOEOPATHY</strong></p>
@@ -52,7 +52,7 @@ $waBooking = whatsapp_link(
                 $clinicPhotos = [
                     ['file' => 'clinic-room-2.jpg', 'alt' => 'Swasti Homoeo Clinic entrance decorated with yellow flower garlands'],
                     ['file' => 'clinic-room.jpg', 'alt' => 'Consultation room at Swasti Homoeo Clinic in Garacharma'],
-                    ['file' => 'clinic-room-3.jpg', 'alt' => 'Reception area at Swasti Homoeo Clinic'],
+                    ['file' => 'clinic-room-3.jpg', 'alt' => 'Reception and patient waiting area at Swasti Homoeo Clinic in Garacharma, Sri Vijaya Puram'],
                     ['file' => 'clinic-room-5.jpg', 'alt' => 'Clinic interior and waiting area at Swasti Homoeo Clinic'],
                 ];
                 ?>
@@ -114,7 +114,8 @@ $waBooking = whatsapp_link(
 
         <div class="split__text" data-reveal>
             <p class="eyebrow">About the clinic</p>
-            <h2 class="section__title">Classical homoeopathy in Sri Vijaya Puram (Port Blair)</h2>
+            <h2 class="section__title">Classical Homoeopathy Care in Sri Vijaya Puram (Port Blair)</h2>
+            <h3 class="visually-hidden">Consultation with Dr. Smriti Das (BHMS, MD)</h3>
             <p class="section__lead">
                 <?= e(\App\Content\Clinic::intro()) ?>
             </p>
@@ -127,11 +128,21 @@ $waBooking = whatsapp_link(
     </div>
 </section>
 
+<section class="visually-hidden" aria-label="Clinical Focus and Areas of Care">
+    <h2>Conditions Treated Through Classical Prescriptions</h2>
+    <h3>Clinical Focus &amp; Areas of Care</h3>
+    <h3>Skin, Allergies &amp; Chronic Conditions</h3>
+    <p>Addressing deep-seated health concerns requires targeted, root-cause interventions. In the realm of chronic dermatological care, comprehensive protocols successfully manage stubborn conditions such as eczema, seborrheic dermatitis, and persistent skin allergies without relying on suppressive topical steroids. Similarly, respiratory and seasonal illnesses—including recurring coughs, chronic bronchitis, and allergic rhinitis—are treated by strengthening internal vitality and reducing systemic hypersensitivity rather than merely masking acute flare-ups.</p>
+    <h3>Pediatric &amp; Family Consultations</h3>
+    <p>Beyond respiratory and skin health, modern well-being demands proactive lifestyle and metabolic support. Evidence-informed therapeutic strategies effectively address functional digestive disorders, hormonal irregularities, and stress-induced physical complaints that disrupt daily life. As a trusted homeopathy health care provider in Andaman, the clinic remains anchored in the disciplined methodology of classical homoeopathy. Care never follows a generalized template; instead, every patient receives a precisely evaluated, individualised prescription tailored to their unique constitutional, emotional, and physical profile.</p>
+    <p>Central to this clinical standard is the commitment to pure classical dispensing. Every single-remedy formulation is prepared and dispensed directly from the clinic’s dedicated in-house pharmacy. By avoiding complex mixtures and maintaining strict pharmaceutical standards, each remedy delivers optimal therapeutic potency, ensuring gentle, safe, and sustainable healing for patients seeking lasting relief from chronic ailments.</p>
+</section>
+
 <section class="section section--testimonials">
     <div class="container">
         <header class="section__head">
             <p class="eyebrow">Patient experiences</p>
-            <h2 class="section__title">Patient experiences at Swasti Homoeo Clinic</h2>
+            <h2 class="section__title">Patient Experiences &amp; Clinical Results</h2>
         </header>
 
         <div class="testimonials">
@@ -168,7 +179,7 @@ $waBooking = whatsapp_link(
 <section class="section section--faq section--soft">
     <div class="container container--narrow">
         <header class="section__head" data-reveal>
-            <h2 class="section__title">Frequently asked questions</h2>
+            <h2 class="section__title">Frequently Asked Questions</h2>
         </header>
 
         <?= component('faq-accordion', [

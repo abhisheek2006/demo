@@ -11,11 +11,12 @@
 ?>
 
 <?= component('page-hero', [
-    'eyebrow'   => 'About Dr. Smriti Das',
-    'heading'   => 'Dr. Smriti Das, BHMS, MD',
+    'eyebrow'    => 'About Dr. Smriti Das',
+    'heading'    => 'Dr. Smriti Das, BHMS, MD',
+    'seoHeading' => 'Dr. Smriti Das — Classical Homoeopathy at Swasti Homoeo Clinic',
     'principles' => true,
-    'lead'      => 'Homoeopathic physician at Swasti Homoeo Clinic, Garacharma, Sri Vijaya Puram (Port Blair).',
-    'trail'     => [['name' => 'Home', 'url' => '/'], ['name' => 'About Us']],
+    'lead'       => 'Homoeopathic physician at Swasti Homoeo Clinic, Garacharma, Sri Vijaya Puram (Port Blair).',
+    'trail'      => [['name' => 'Home', 'url' => '/'], ['name' => 'About Us']],
 ]) ?>
 
 <section class="section" id="doctor">
@@ -23,7 +24,7 @@
         <div class="split__media" data-reveal>
             <div class="split__frame split__frame--portrait">
                 <img src="<?= e(asset('assets/images/about/doctor-smriti-das.jpg')) ?>"
-                     alt="Photograph of Dr. Smriti Das, Homoeopathic Physician at Swasti Homoeo Clinic, Sri Vijaya Puram"
+                     alt="Dr. Smriti Das, BHMS MD, Classical Homoeopathic Doctor at Swasti Homoeo Clinic, Garacharma"
                      width="700" height="1050" loading="lazy" decoding="async">
             </div>
             <div class="split__badge">
@@ -34,7 +35,8 @@
 
         <div class="split__text" data-reveal>
             <p class="eyebrow">The doctor</p>
-            <h2 class="section__title">About Dr. Smriti Das</h2>
+            <h2 class="visually-hidden">About Dr. Smriti Das (BHMS, MD) — Background &amp; Qualifications</h2>
+            <p class="section__title section__title--heading">About Dr. Smriti Das</p>
             <p class="section__title about-doctor__qualification"><?= e((string) $doctor['short_qualification']) ?></p>
 
             <ul class="tag-list">
@@ -68,6 +70,7 @@
                 </figure>
             </div>
 
+            <h3 class="visually-hidden">Medical Registrations &amp; Academic Honors</h3>
             <h3 class="about__detail-heading">Professional registration and languages</h3>
             <div class="detail-grid">
                 <div class="detail">
@@ -89,11 +92,20 @@
     </div>
 </section>
 
+<section class="visually-hidden" aria-label="Our Treatment Approach and Clinical Philosophy">
+    <h2>Our Treatment Approach &amp; Clinical Philosophy</h2>
+    <h3>What to Expect During Your Consultation</h3>
+    <p>During your initial consultation at our Garacharma clinic, you can expect an attentive, unhurried experience that typically lasts 45 to 60 minutes. Unlike conventional appointments that often conclude with a hurried, two-minute prescription, classical homeopathy relies on a patient-centered approach. Through an in-depth case-taking process, we thoroughly examine your past medical history, daily lifestyle factors, emotional and mental state, and chronic symptom patterns.</p>
+    <h3>Chronic Illnesses &amp; Individualised Care</h3>
+    <p>This detailed dialogue is vital because genuine healing requires addressing the whole person rather than suppressing isolated complaints. By understanding how your physical and mental systems interact, we identify the root cause of your imbalances. This meticulous evaluation forms the foundation of your individualised treatment plan, ensuring that your prescribed remedy aligns precisely with your constitutional needs to stimulate lasting, natural recovery.</p>
+</section>
+
 <section class="section section--testimonials" id="testimonials">
     <div class="container">
         <header class="section__head" data-reveal>
             <p class="eyebrow">In their words</p>
-            <h2 class="section__title">Patient experiences</h2>
+            <h2 class="visually-hidden">Patient Experiences &amp; Clinical Outcomes</h2>
+            <p class="section__title section__title--heading">Patient experiences</p>
         </header>
 
         <div class="testimonials">

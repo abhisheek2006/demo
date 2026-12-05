@@ -55,9 +55,9 @@ final class HomeController extends Controller
         $doctor   = Doctor::profile();
 
         $this->setSeo([
-            'title'       => Clinic::HEADLINE,
-            'description' => $clinic['name'] . ' in Garacharma, ' . $clinic['city'] . ' (formerly Port Blair) offers classical homoeopathic consultations with '
-                . $doctor['name'] . ' (' . $doctor['short_qualification'] . '). Call ' . format_phone() . ' to book.',
+            'title'       => Clinic::HEADLINE . ' | ' . Clinic::NAME,
+            'description' => $clinic['name'] . ' in Garacharma, ' . $clinic['city'] . ' offers classical homoeopathic care with '
+                . $doctor['name'] . ' (BHMS, MD). Call ' . format_phone() . ' to book an appointment.',
             'canonical'   => url('/'),
         ]);
 

@@ -21,9 +21,10 @@ final class PageController extends Controller
     public function about(): Response
     {
         $this->setSeo([
-            'title'       => 'Dr. Smriti Das | Homoeopathy, Sri Vijaya Puram · ' . Clinic::NAME,
-            'description' => 'Meet Dr. Smriti Das (BHMS, MD), a homoeopathic physician with 8+ years of clinical experience at Swasti Homoeo Clinic in Garacharma, Sri Vijaya Puram (Port Blair).',
-            'canonical'   => url('/about-us'),
+            'title'        => 'About Dr. Smriti Das | Homoeopathic Doctor Sri Vijaya Puram',
+            'append_brand' => false,
+            'description'  => 'Meet Dr. Smriti Das (BHMS, MD), classical homoeopathic physician at Swasti Homoeo Clinic in Sri Vijaya Puram. 8+ years of dedicated clinical care.',
+            'canonical'    => url('/about-us'),
         ]);
 
         return $this->view('pages/about', [
