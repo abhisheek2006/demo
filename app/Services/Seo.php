@@ -26,8 +26,9 @@ final class Seo
         $description = (string) ($overrides['description'] ?? self::defaultDescription());
         $canonical   = (string) ($overrides['canonical'] ?? ($request !== null ? $request->url($request->path()) : url('/')));
         $type        = (string) ($overrides['type'] ?? 'website');
+        $appendBrand = (bool) ($overrides['append_brand'] ?? true);
 
-        if ($title !== $appName && !str_contains($title, $appName)) {
+        if ($appendBrand && $title !== $appName && !str_contains($title, $appName)) {
             $title = $title . ' · ' . $appName;
         }
 

@@ -5905,6 +5905,19 @@ a:hover {
 .about-doctor__qualification {
     margin: 0 0 .35em;
 }
+p.page-hero__title {
+    margin: 0 0 22px;
+    font-family: var(--font-serif);
+    font-weight: 800;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+p.section__title--heading {
+    margin: 0 0 .5em;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
 .hero-principles strong { color: #fff !important; }
 .hero-principles__promise strong { color: #8ddbd0 !important; }
 .hero__caption-title,

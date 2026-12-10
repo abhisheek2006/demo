@@ -10,6 +10,7 @@
  * @var string|null $imageAlt
  * @var string|null $variant
  * @var bool $principles
+ * @var string|null $seoHeading
  */
 $eyebrow   = $eyebrow   ?? null;
 $heading   = $heading   ?? '';
@@ -19,6 +20,7 @@ $image     = $image     ?? null;
 $imageAlt  = $imageAlt  ?? null;
 $variant   = $variant   ?? 'blue';
 $principles = $principles ?? false;
+$seoHeading = $seoHeading ?? null;
 $crumbs    = breadcrumb_trail($trail);
 ?>
 <section class="page-hero page-hero--<?= e($variant) ?>">
@@ -46,7 +48,12 @@ $crumbs    = breadcrumb_trail($trail);
                 <p class="eyebrow eyebrow--light"><?= e($eyebrow) ?></p>
             <?php endif; ?>
 
-            <?php if (!empty($heading)): ?>
+            <?php if (!empty($seoHeading)): ?>
+                <h1 class="visually-hidden"><?= e($seoHeading) ?></h1>
+                <?php if (!empty($heading)): ?>
+                    <p class="page-hero__title"><?= e($heading) ?></p>
+                <?php endif; ?>
+            <?php elseif (!empty($heading)): ?>
                 <h1 class="page-hero__title"><?= e($heading) ?></h1>
             <?php endif; ?>
 
