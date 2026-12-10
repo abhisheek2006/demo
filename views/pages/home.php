@@ -138,6 +138,135 @@ $waBooking = whatsapp_link(
     <p>Central to this clinical standard is the commitment to pure classical dispensing. Every single-remedy formulation is prepared and dispensed directly from the clinic’s dedicated in-house pharmacy. By avoiding complex mixtures and maintaining strict pharmaceutical standards, each remedy delivers optimal therapeutic potency, ensuring gentle, safe, and sustainable healing for patients seeking lasting relief from chronic ailments.</p>
 </section>
 
+<section class="visually-hidden" aria-label="Conditions Treated at Swasti Homoeo Clinic">
+    <h2>Conditions &amp; Troubles Addressed at Swasti Homoeo Clinic</h2>
+    <p>At Swasti Homoeo Clinic, homoeopathic care is focused on gently activating the body’s natural healing capacity with minimal medication, aiming to support safe, lasting, and timely recovery. Because every patient responds differently depending on the nature and duration of their condition, treatment plans are individualized through comprehensive symptom evaluation and overall health history.</p>
+
+    <h3>Respiratory Troubles</h3>
+    <ul>
+        <li>Allergic Rhinitis (hay fever / nasal allergy)</li>
+        <li>Pharyngitis (sore throat)</li>
+        <li>Laryngitis (voice box inflammation / hoarseness)</li>
+        <li>Allergic Cough</li>
+        <li>Recurrent Tonsillitis (repeated tonsil infections)</li>
+        <li>Chronic Sinusitis (long-term sinus inflammation and congestion)</li>
+        <li>Allergic Bronchitis</li>
+        <li>Asthma (chronic airway narrowing and breathing difficulty)</li>
+        <li>Chronic Bronchitis (persistent bronchial inflammation with cough)</li>
+    </ul>
+
+    <h3>Pediatric / Children’s Conditions</h3>
+    <ul>
+        <li>Recurrent Viral Infections (frequent viral fevers and colds)</li>
+        <li>Low Immunity in Children</li>
+        <li>Paediatric Cough and Cold</li>
+        <li>Pharyngitis (painful throat inflammation)</li>
+        <li>Tonsillitis (inflamed or infected tonsils)</li>
+        <li>Growing Pains (aching legs or muscles during growth)</li>
+        <li>Stomach Pain and Cramps (abdominal aches and spasms)</li>
+        <li>Motion / Bowel Irregularities (irregular stool habits)</li>
+        <li>Worm Infestation (intestinal worms)</li>
+        <li>ADHD (attention-deficit/hyperactivity disorder)</li>
+        <li>Nocturnal Enuresis (bed-wetting)</li>
+        <li>Ear Infection</li>
+        <li>Eye Allergy (redness, itchiness, watering)</li>
+        <li>Toothache and Tooth Sensitivity</li>
+        <li>Lymphadenitis, Axillary Lymphadenitis, and Abdominal Lymphadenitis (swollen or tender lymph glands in the neck, underarm, or abdomen)</li>
+    </ul>
+
+    <h3>Digestive Disorders</h3>
+    <ul>
+        <li>Acute Gastroenteritis (food poisoning / sudden stomach and intestinal infection)</li>
+        <li>Stomatitis and Aphthae (mouth lining inflammation and canker sores / painful mouth ulcers)</li>
+        <li>GERD (gastroesophageal reflux disease / chronic acid reflux)</li>
+        <li>Acid Reflux (heartburn and stomach acid regurgitation)</li>
+        <li>IBS (irritable bowel syndrome / sensitive gut with cramps and altered bowel habits)</li>
+        <li>Chronic Diarrhea (long-standing loose stools)</li>
+        <li>Gastritis (stomach lining inflammation)</li>
+        <li>Duodenitis (inflammation of the upper small intestine)</li>
+        <li>Dyspepsia (indigestion and upper abdominal discomfort)</li>
+        <li>Gallbladder Cholesterolosis (cholesterol buildup in the gallbladder wall)</li>
+        <li>Gallbladder Cholelithiasis (gallstones)</li>
+        <li>Anal Fissure (small painful tear in the anal lining)</li>
+        <li>Hemorrhoids (piles / swollen rectal veins)</li>
+    </ul>
+
+    <h3>Female Health</h3>
+    <ul>
+        <li>PCOD and PCOS (polycystic ovarian disease / syndrome)</li>
+        <li>Endometriosis (painful uterine-like tissue growth outside the uterus)</li>
+        <li>Dysmenorrhea (painful periods / menstrual cramps)</li>
+        <li>Uterine Fibroids (growths in the uterus)</li>
+        <li>Fibroadenoma of Breast (breast lump)</li>
+        <li>Menorrhagia (abnormally heavy menstrual bleeding)</li>
+        <li>Metrorrhagia (irregular heavy bleeding)</li>
+        <li>Menopausal Syndrome (hot flashes, mood shifts, and symptoms around menopause)</li>
+        <li>DUB (dysfunctional uterine bleeding / irregular hormonal bleeding)</li>
+        <li>PID (pelvic inflammatory disease / infection of female reproductive organs)</li>
+        <li>Candidal Infection / Candidiasis (vaginal yeast / fungal infection)</li>
+        <li>Leucorrhea (abnormal white or yellowish vaginal discharge)</li>
+        <li>Vaginosis / Bacterial Vaginosis (vaginal bacterial imbalance with discharge and odour)</li>
+    </ul>
+
+    <h3>Skin Conditions</h3>
+    <ul>
+        <li>Skin Rashes</li>
+        <li>Acne (pimples)</li>
+        <li>Abscess (boils / localized pus-filled skin infections)</li>
+        <li>Intertrigo (moist skin-fold rash)</li>
+        <li>Viral Warts</li>
+        <li>Urticaria and Dermatographia (hives, wheals, and skin writing)</li>
+        <li>Contact Dermatitis and Irritant Dermatitis (itchy allergic or irritant skin rash)</li>
+        <li>Dermatophytosis (tinea / fungal ringworm infection)</li>
+        <li>Pemphigus (skin blistering)</li>
+        <li>Pompholyx (small itchy blisters on hands and feet)</li>
+        <li>Lichen Planus (itchy, flat-topped purplish skin or mouth bumps)</li>
+        <li>Sebaceous Cysts (harmless fluid- or oil-filled bumps under the skin)</li>
+    </ul>
+
+    <h3>Infectious Diseases</h3>
+    <ul>
+        <li>Herpes Simplex (HSV / cold sores or painful skin blisters)</li>
+    </ul>
+
+    <h3>Musculoskeletal Disorders</h3>
+    <ul>
+        <li>Fibromyalgia (widespread body pain and fatigue)</li>
+        <li>Synovitis (joint lining inflammation and swelling)</li>
+        <li>Tendinitis (tendon inflammation and movement pain)</li>
+        <li>Bursitis (inflammation of fluid-filled sacs cushioning joints)</li>
+        <li>Osteoarthritis</li>
+    </ul>
+
+    <h3>Neurological Conditions</h3>
+    <ul>
+        <li>Neuralgia (nerve pain, tingling, numbness)</li>
+        <li>Migraine (throbbing one-sided headache often with nausea or light sensitivity)</li>
+        <li>Peripheral Neuritis (peripheral nerve inflammation causing tingling, numbness, or burning pain in hands and feet)</li>
+        <li>Sciatica and Low Back Pain (radiating lower back and leg nerve pain)</li>
+    </ul>
+
+    <h3>Urological Disorders</h3>
+    <ul>
+        <li>UTI (urinary tract infection)</li>
+        <li>Cystitis (urinary bladder inflammation)</li>
+        <li>Dysuria (painful or burning urination)</li>
+        <li>BPH (benign prostatic hyperplasia)</li>
+        <li>Renal Stone (kidney stone)</li>
+    </ul>
+
+    <h3>Metabolic &amp; General Conditions</h3>
+    <ul>
+        <li>Myalgia (muscle pain and soreness)</li>
+        <li>Paronychia (nail fold infection near fingernails or toenails)</li>
+        <li>Hyperhidrosis (excessive sweating)</li>
+        <li>Hypertension</li>
+        <li>Diabetes</li>
+    </ul>
+
+    <p>Swasti Homoeo Clinic, homoeopathy clinic Sri Vijaya Puram, homoeopathy clinic Port Blair, Garacharma, allergic rhinitis, hay fever, nasal allergy, pharyngitis, sore throat, laryngitis, voice box inflammation, hoarseness, allergic cough, recurrent tonsillitis, repeated tonsil infections, chronic sinusitis, long term sinus inflammation, sinus congestion, allergic bronchitis, asthma, chronic airway narrowing, breathing difficulty, chronic bronchitis, persistent bronchial inflammation with cough, recurrent viral infections, frequent viral fevers and colds, low immunity in children, paediatric cough and cold, painful throat inflammation, tonsillitis, inflamed tonsils, infected tonsils, growing pains, aching legs or muscles during growth, stomach pain and cramps, abdominal aches and spasms, motion irregularities, worm infestation, intestinal worms, ADHD, attention deficit hyperactivity disorder, nocturnal enuresis, bed wetting, ear infection, middle ear inflammation, eye allergy, redness itchiness watering eyes, toothache, tooth sensitivity, lymphadenitis, axillary lymphadenitis, abdominal lymphadenitis, swollen lymph glands, tender lymph glands, underarm lymph nodes, abdominal lymph nodes, acute gastroenteritis, food poisoning, sudden stomach and intestinal infection, stomatitis, aphthae, mouth lining inflammation, canker sores, painful mouth ulcers, GERD, gastroesophageal reflux disease, chronic acid reflux, heartburn, stomach acid regurgitation, IBS, irritable bowel syndrome, sensitive gut with cramps, altered bowel habits, chronic diarrhea, long standing loose stools, gastritis, stomach lining inflammation, duodenitis, inflammation of upper small intestine, dyspepsia, indigestion, upper abdominal discomfort, gallbladder cholesterolosis, cholesterol buildup in gallbladder wall, gallbladder cholelithiasis, gallstones, anal fissure, small painful tear in anal lining, hemorrhoids, piles, swollen rectal veins, PCOD, PCOS, polycystic ovarian disease, polycystic ovarian syndrome, endometriosis, painful uterine tissue growth outside uterus, dysmenorrhea, painful periods, menstrual cramps, uterine fibroids, growths in uterus, fibroadenoma of breast, breast lump, menorrhagia, abnormally heavy menstrual bleeding, metrorrhagia, irregular heavy bleeding, menopausal syndrome, hot flashes, mood shifts, menopause symptoms, DUB, dysfunctional uterine bleeding, irregular hormonal bleeding, PID, pelvic inflammatory disease, infection of female reproductive organs, candidal infection, candidiasis, vaginal yeast infection, fungal infection, leucorrhea, abnormal white vaginal discharge, yellowish vaginal discharge, vaginosis, bacterial vaginosis, vaginal bacterial imbalance, skin rashes, red irritated skin eruptions, inflamed skin eruptions, acne, pimples, abscess, boils, localized pus filled skin infections, intertrigo, moist skin fold rash, viral warts, urticaria, dermatographia, hives, wheals, skin writing, contact dermatitis, irritant dermatitis, itchy allergic skin rash, irritant skin rash, dermatophytosis, tinea, fungal ringworm infection, ringworm, pemphigus, skin blistering, pompholyx, small itchy blisters on hands and feet, lichen planus, itchy flat topped purplish skin bumps, mouth bumps, sebaceous cysts, oil filled bumps under skin, herpes simplex, HSV, cold sores, painful skin blisters, fibromyalgia, widespread body pain and fatigue, synovitis, joint lining inflammation and swelling, tendinitis, tendon inflammation and movement pain, bursitis, inflammation of fluid filled sacs cushioning joints, osteoarthritis, wear and tear joint pain and stiffness, neuralgia, nerve pain, tingling, numbness, migraine, throbbing one sided headache, headache with nausea or light sensitivity, peripheral neuritis, peripheral nerve inflammation, burning pain in hands and feet, sciatica, low back pain, radiating lower back and leg nerve pain, UTI, urinary tract infection, cystitis, urinary bladder inflammation, dysuria, painful urination, burning urination, BPH, benign prostatic hyperplasia, renal stone, kidney stone, myalgia, muscle pain and soreness, paronychia, nail fold infection, nail infection, hyperhidrosis, excessive sweating, hypertension, diabetes.</p>
+</section>
+
 <section class="section section--testimonials">
     <div class="container">
         <header class="section__head">
