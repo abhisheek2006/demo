@@ -203,41 +203,114 @@ final class Services
     }
 
     /**
-     * Conditions commonly presented at the clinic, grouped. Used on the
-     * services page and the home page condition cloud.
+     * Conditions treated at the clinic, grouped by clinical area.
      *
      * @return array<string,string[]>
      */
     public static function conditionGroups(): array
     {
         return [
-            'Fever & infections' => [
-                'Fever and flu-like illness', 'Cough, cold and bronchitis', 'Sinusitis and congestion',
-                'Tonsillitis and sore throat', 'Recurrent infections in children', 'Typhoid convalescence',
+            'Respiratory Troubles' => [
+                'Allergic Rhinitis (hay fever / nasal allergy)',
+                'Pharyngitis (sore throat)',
+                'Laryngitis (voice box inflammation / hoarseness)',
+                'Allergic Cough',
+                'Recurrent Tonsillitis (repeated tonsil infections)',
+                'Chronic Sinusitis (long-term sinus inflammation and congestion)',
+                'Allergic Bronchitis',
+                'Asthma (chronic airway narrowing and breathing difficulty)',
+                'Chronic Bronchitis (persistent bronchial inflammation with cough)',
             ],
-            'Skin and allergy' => [
-                'Eczema and dermatitis', 'Acne and pimples', 'Psoriasis', 'Urticaria and skin allergy',
-                'Allergic rhinitis and dust allergy', 'Hair fall and dandruff', 'Boils and abscesses',
+            'Pediatric / Children’s Conditions' => [
+                'Recurrent Viral Infections (frequent viral fevers and colds)',
+                'Low Immunity in Children',
+                'Paediatric Cough and Cold',
+                'Pharyngitis (painful throat inflammation)',
+                'Tonsillitis (inflamed or infected tonsils)',
+                'Growing Pains (aching legs or muscles during growth)',
+                'Stomach Pain and Cramps (abdominal aches and spasms)',
+                'Motion / Bowel Irregularities (irregular stool habits)',
+                'Worm Infestation (intestinal worms)',
+                'ADHD (attention-deficit/hyperactivity disorder)',
+                'Nocturnal Enuresis (bed-wetting)',
+                'Ear Infection',
+                'Eye Allergy (redness, itchiness, watering)',
+                'Toothache and Tooth Sensitivity',
+                'Lymphadenitis, Axillary Lymphadenitis, and Abdominal Lymphadenitis (swollen or tender lymph glands in the neck, underarm, or abdomen)',
             ],
-            'Digestive' => [
-                'Acidity and gastritis', 'Indigestion and gas', 'Constipation', 'Irritable bowel symptoms',
-                'Piles and fissures', 'Liver complaints', 'Poor appetite in children',
+            'Digestive Disorders' => [
+                'Acute Gastroenteritis (food poisoning / sudden stomach and intestinal infection)',
+                'Stomatitis and Aphthae (mouth lining inflammation and canker sores / painful mouth ulcers)',
+                'GERD (gastroesophageal reflux disease / chronic acid reflux)',
+                'Acid Reflux (heartburn and stomach acid regurgitation)',
+                'IBS (irritable bowel syndrome / sensitive gut with cramps and altered bowel habits)',
+                'Chronic Diarrhea (long-standing loose stools)',
+                'Gastritis (stomach lining inflammation)',
+                'Duodenitis (inflammation of the upper small intestine)',
+                'Dyspepsia (indigestion and upper abdominal discomfort)',
+                'Gallbladder Cholesterolosis (cholesterol buildup in the gallbladder wall)',
+                'Gallbladder Cholelithiasis (gallstones)',
+                'Anal Fissure (small painful tear in the anal lining)',
+                'Hemorrhoids (piles / swollen rectal veins)',
             ],
-            'Women’s health' => [
-                'Irregular menstruation', 'Painful periods', 'PMS and mood changes', 'Menopausal symptoms',
-                'Recurrent urinary infection', 'White discharge and vaginal infection', 'Fertility support',
+            'Female Health' => [
+                'PCOD and PCOS (polycystic ovarian disease / syndrome)',
+                'Endometriosis (painful uterine-like tissue growth outside the uterus)',
+                'Dysmenorrhea (painful periods / menstrual cramps)',
+                'Uterine Fibroids (growths in the uterus)',
+                'Fibroadenoma of Breast (breast lump)',
+                'Menorrhagia (abnormally heavy menstrual bleeding)',
+                'Metrorrhagia (irregular heavy bleeding)',
+                'Menopausal Syndrome (hot flashes, mood shifts, and symptoms around menopause)',
+                'DUB (dysfunctional uterine bleeding / irregular hormonal bleeding)',
+                'PID (pelvic inflammatory disease / infection of female reproductive organs)',
+                'Candidal Infection / Candidiasis (vaginal yeast / fungal infection)',
+                'Leucorrhea (abnormal white or yellowish vaginal discharge)',
+                'Vaginosis / Bacterial Vaginosis (vaginal bacterial imbalance with discharge and odour)',
             ],
-            'Bones, joints and pain' => [
-                'Lower back pain', 'Cervical and lumbar spondylosis', 'Knee pain and arthritis',
-                'Frozen shoulder', 'Muscle strain and sports injury', 'Heel pain', 'Gout tendency',
+            'Skin Conditions' => [
+                'Skin Rashes',
+                'Acne (pimples)',
+                'Abscess (boils / localized pus-filled skin infections)',
+                'Intertrigo (moist skin-fold rash)',
+                'Viral Warts',
+                'Urticaria and Dermatographia (hives, wheals, and skin writing)',
+                'Contact Dermatitis and Irritant Dermatitis (itchy allergic or irritant skin rash)',
+                'Dermatophytosis (tinea / fungal ringworm infection)',
+                'Pemphigus (skin blistering)',
+                'Pompholyx (small itchy blisters on hands and feet)',
+                'Lichen Planus (itchy, flat-topped purplish skin or mouth bumps)',
+                'Sebaceous Cysts (harmless fluid- or oil-filled bumps under the skin)',
             ],
-            'Mind, sleep and nerves' => [
-                'Anxiety and restlessness', 'Insomnia', 'Exam and work stress', 'Irritability and anger',
-                'Panic attacks', 'Mental fatigue and burnout',
+            'Infectious Diseases' => [
+                'Herpes Simplex (HSV / cold sores or painful skin blisters)',
             ],
-            'Metabolic and lifestyle' => [
-                'Weight management', 'High blood pressure tendency', 'High cholesterol', 'Melasma',
-                'Sleep apnea support', 'Low immunity and debility',
+            'Musculoskeletal Disorders' => [
+                'Fibromyalgia (widespread body pain and fatigue)',
+                'Synovitis (joint lining inflammation and swelling)',
+                'Tendinitis (tendon inflammation and movement pain)',
+                'Bursitis (inflammation of fluid-filled sacs cushioning joints)',
+                'Osteoarthritis',
+            ],
+            'Neurological Conditions' => [
+                'Neuralgia (nerve pain, tingling, numbness)',
+                'Migraine (throbbing one-sided headache often with nausea or light sensitivity)',
+                'Peripheral Neuritis (peripheral nerve inflammation causing tingling, numbness, or burning pain in hands and feet)',
+                'Sciatica and Low Back Pain (radiating lower back and leg nerve pain)',
+            ],
+            'Urological Disorders' => [
+                'UTI (urinary tract infection)',
+                'Cystitis (urinary bladder inflammation)',
+                'Dysuria (painful or burning urination)',
+                'BPH (benign prostatic hyperplasia)',
+                'Renal Stone (kidney stone)',
+            ],
+            'Metabolic & General Conditions' => [
+                'Myalgia (muscle pain and soreness)',
+                'Paronychia (nail fold infection near fingernails or toenails)',
+                'Hyperhidrosis (excessive sweating)',
+                'Hypertension',
+                'Diabetes',
             ],
         ];
     }

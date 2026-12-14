@@ -6,6 +6,7 @@ namespace App\Controllers;
 use App\Content\Clinic;
 use App\Content\Doctor;
 use App\Content\FaqData;
+use App\Content\Services;
 use App\Content\Testimonials;
 use App\Core\Config;
 use App\Core\Controller;
@@ -56,19 +57,20 @@ final class HomeController extends Controller
 
         $this->setSeo([
             'title'       => Clinic::HEADLINE,
-            'description' => $clinic['name'] . ' in Garacharma, ' . $clinic['city'] . ' (formerly Port Blair) offers classical homoeopathic consultations with '
-                . $doctor['name'] . ' (' . $doctor['short_qualification'] . '). Call ' . format_phone() . ' to book.',
+            'description' => $clinic['name'] . ' in Garacharma, ' . $clinic['city'] . ' offers constitutional homoeopathic treatment with '
+                . $doctor['name'] . ' (BHMS, MD). Call ' . format_phone() . '.',
             'canonical'   => url('/'),
         ]);
 
         return $this->view('pages/home', [
-            'page'         => 'home',
-            'clinic'       => $clinic,
-            'doctor'       => $doctor,
-            'pillars'      => array_slice(Clinic::pillars(), 0, 2),
-            'testimonials' => $featured,
-            'faqs'         => $homeFaqs,
-            'jsonLd'       => Seo::graph([
+            'page'            => 'home',
+            'clinic'          => $clinic,
+            'doctor'          => $doctor,
+            'pillars'         => array_slice(Clinic::pillars(), 0, 2),
+            'conditionGroups' => Services::conditionGroups(),
+            'testimonials'    => $featured,
+            'faqs'            => $homeFaqs,
+            'jsonLd'          => Seo::graph([
                 Seo::medicalClinic(),
                 Seo::webSite(),
                 Seo::schemaPerson(),

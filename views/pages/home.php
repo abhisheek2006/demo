@@ -5,6 +5,7 @@
  * @var array<string,string> $clinic
  * @var array<string,mixed> $doctor
  * @var array<int,array{icon:string,title:string,text:string}> $pillars
+ * @var array<string,string[]> $conditionGroups
  * @var array<int,array<string,mixed>> $testimonials
  * @var array<int,array{question:string,answer:string}> $faqs
  */
@@ -114,7 +115,8 @@ $waBooking = whatsapp_link(
 
         <div class="split__text" data-reveal>
             <p class="eyebrow">About the clinic</p>
-            <h2 class="section__title">Classical homoeopathy in Sri Vijaya Puram (Port Blair)</h2>
+            <h2 class="section__title">Honest Homoeopathy, Practised the Classical Way</h2>
+            <h3 class="split__subtitle">Consultation with Dr. Smriti Das (BHMS, MD)</h3>
             <p class="section__lead">
                 <?= e(\App\Content\Clinic::intro()) ?>
             </p>
@@ -123,6 +125,34 @@ $waBooking = whatsapp_link(
                 <a class="btn btn--primary" href="<?= e(url('/about-us')) ?>">Read about the doctor <?= icon('arrow-right', 'icon icon--xs', 16) ?></a>
                 <a class="btn btn--ghost" href="<?= e(url('/book-consultation')) ?>">Book a consultation</a>
             </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--soft section--conditions" id="conditions">
+    <div class="container">
+        <header class="section__head section__head--wide" data-reveal>
+            <p class="eyebrow">Conditions we treat</p>
+            <h2 class="section__title">Conditions Treated Through Personalised Treatment</h2>
+            <p class="section__lead">
+                At Swasti Homoeo Clinic, homoeopathic care is focused on gently activating the body’s natural healing capacity with minimal medication, aiming to support safe, lasting, and timely recovery. Because every patient responds differently depending on the nature and duration of their condition, treatment plans are individualized through comprehensive symptom evaluation and overall health history.
+            </p>
+        </header>
+
+        <div class="condition-groups">
+            <?php foreach (($conditionGroups ?? \App\Content\Services::conditionGroups()) as $group => $items): ?>
+            <div class="condition-group" data-reveal>
+                <h2 class="condition-group__title"><?= e((string) $group) ?></h2>
+                <ul class="condition-group__list">
+                    <?php foreach ($items as $item): ?>
+                    <li class="condition-group__item">
+                        <?= icon('check', 'icon icon--xs', 13) ?>
+                        <h3 class="condition-group__item-title"><?= e($item) ?></h3>
+                    </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>
