@@ -41,7 +41,8 @@ final class FaqData
             'About the clinic' => [
                 [
                     'q' => 'Where is Swasti Homoeo Clinic located?',
-                    'a' => 'The clinic is at NH4 main road, Garacharma, near Susane roses. Call '
+                    'a' => 'The clinic is at NH4, main road, near Susane Roses, Housing Colony, Garacharama, '
+                        . 'Sri Vijaya Puram, Andaman and Nicobar Islands 744105. Call '
                         . '+91 79806 44867 or send a WhatsApp message and we will share the exact '
                         . 'location pin as well.',
                 ],

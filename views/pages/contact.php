@@ -188,7 +188,7 @@ $isToday    = static function (string $day) use ($todayKey): bool {
                 </address>
                 <p class="panel__note">
                     <?= icon('pin', 'icon icon--xs', 15) ?>
-                    Near Susane roses on NH4 main road, Garacharma.
+                    Near Susane Roses on NH4, main road, Housing Colony, Garacharama.
                 </p>
                 <p class="panel__actions">
                     <a class="btn btn--outline btn--sm" target="_blank" rel="noopener nofollow"
