@@ -28,6 +28,7 @@ $currentPath = $currentPath === '/' ? '/' : rtrim($currentPath, '/');
 <meta name="robots" content="<?= e($seo['robots'] ?? 'index, follow') ?>">
 <meta name="author" content="Swasti Homoeo Clinic, Sri Vijaya Puram">
 <meta name="theme-color" content="#0f6f68">
+<meta name="google-site-verification" content="DKkTKu2wygjL_QcrPqJsVSsXDD40_8bWbCqSYcLNUOc" />
 <link rel="canonical" href="<?= e($seo['canonical'] ?? url('/')) ?>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
