@@ -72,8 +72,8 @@ final class Clinic
      */
     public static function mapQuery(): string
     {
-        return 'SWASTI HOMOEO CLINIC | Dr. Smriti Das, BHMS, MD (Hom) | '
-            . self::addressOneLine();
+        return 'SWASTI HOMOEO CLINIC | Dr. Smriti Das, BHMS, MD (Hom) | NH4 main road, '
+            . 'Garacharma, near Susane roses';
     }
 
     /**

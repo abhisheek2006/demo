@@ -20,7 +20,7 @@ use App\Content\Clinic;
 $socials = [
     ['label' => 'Facebook',  'icon' => 'facebook',  'url' => (string) ($clinic['facebook'] ?? ''), 'external' => true],
     ['label' => 'Instagram', 'icon' => 'instagram', 'url' => (string) ($clinic['instagram'] ?? ''), 'external' => true],
-    ['label' => 'YouTube',   'icon' => 'youtube',   'url' => (string) ($clinic['youtube'] ?? '')],
+    ['label' => 'YouTube',   'icon' => 'youtube',   'url' => (string) ($clinic['youtube'] ?? ''), 'external' => true],
     ['label' => 'Location',  'icon' => 'pin',       'url' => Clinic::mapUrl(), 'external' => true],
 ];
 

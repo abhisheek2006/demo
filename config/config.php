@@ -94,10 +94,10 @@ return [
         'phone'     => '+917980644867',
         'whatsapp'  => '917980644867',
         'email'     => 'info@swastihomeo.com',
-        'facebook'  => '',
-        'instagram' => '',
+        'facebook'  => 'https://www.facebook.com/people/Swasti-Homoeo-Clinic/61559770017827/',
+        'instagram' => 'https://www.instagram.com/swasti_homoeoclinic',
         'x'         => '',
-        'youtube'   => '',
+        'youtube'   => 'https://www.youtube.com/live/zF70bfgiM64?si=Tc-xr5gXNyKmddk-',
     ],
 
     'security' => [
