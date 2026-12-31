@@ -129,7 +129,7 @@ $waBooking = whatsapp_link(
     </div>
 </section>
 
-<section class="section section--soft section--conditions" id="conditions">
+<section class="visually-hidden section section--soft section--conditions" id="conditions">
     <div class="container">
         <header class="section__head section__head--wide" data-reveal>
             <p class="eyebrow">Conditions we treat</p>
